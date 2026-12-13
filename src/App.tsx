@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useCallback, useRef } from 'react';
+import React, { useState, useCallback, useRef, useEffect } from 'react';
+import { gamePause } from './pauseControl';
 import { GlowWellGame, GlowWellGameHandle } from './components/GlowWellGame';
 import { Header } from './components/Header';
 import { Minimap } from './components/Minimap';
@@ -32,6 +33,19 @@ export default function App() {
     useState<AchievementToastData | null>(null);
   const [isWinModalOpen, setIsWinModalOpen] = useState(false);
   const [winTime, setWinTime] = useState(0);
+  // 說明、圖鑑、成就或通關視窗打開時不能暫停
+  const pauseBlockedRef = useRef(false);
+  pauseBlockedRef.current = isGuideOpen || isEncounterLogOpen || isAchievementsOpen || isWinModalOpen;
+  useEffect(
+    () =>
+      gamePause.mount({
+        container: () => document.querySelector('canvas')?.parentElement,
+        top: 10,
+        right: 10,
+        canPause: () => !pauseBlockedRef.current,
+      }),
+    [],
+  );
   const [hasSaveFile, setHasSaveFile] = useState<boolean>(SaveManager.hasSave());
 
   // Live game telemetry

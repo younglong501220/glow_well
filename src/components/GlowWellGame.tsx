@@ -1,3 +1,4 @@
+import { gamePause } from '../pauseControl';
 import React, {
   useEffect,
   useRef,
@@ -418,6 +419,18 @@ export const GlowWellGame = forwardRef<GlowWellGameHandle, GlowWellGameProps>(
       }),
       [saveGame, loadGame, resetGame]
     );
+
+    // 暫停期間不算進通關計時
+    useEffect(() => {
+      let pausedAt = 0;
+      return gamePause.subscribe((paused) => {
+        if (paused) pausedAt = Date.now();
+        else if (pausedAt) {
+          startTimeRef.current += Date.now() - pausedAt;
+          pausedAt = 0;
+        }
+      });
+    }, []);
 
     // Keyboard events
     useEffect(() => {
@@ -1737,7 +1750,8 @@ export const GlowWellGame = forwardRef<GlowWellGameHandle, GlowWellGameProps>(
       };
 
       const loop = () => {
-        updatePhysics();
+        // 暫停中只畫面、不更新
+        if (!gamePause.isPaused()) updatePhysics();
         render();
         animId = requestAnimationFrame(loop);
       };
