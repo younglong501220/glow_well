@@ -52,7 +52,7 @@ export const Header: React.FC<HeaderProps> = ({
   const weatherInfo = WEATHER_CONFIGS[currentWeather] || WEATHER_CONFIGS.CALM;
 
   return (
-    <header className="w-full max-w-5xl flex items-center justify-between px-3 sm:px-4 py-2 sm:py-2.5 border-b border-[#122822] bg-[#030706]">
+    <header className="w-full max-w-5xl flex items-center justify-between px-3 sm:px-4 py-2 sm:py-2.5 border-b border-[#122822] bg-[#030706] flex-wrap gap-y-2">
       {/* Zone 1: Single text element wordmark */}
       <div className="flex items-center gap-2">
         <span className="text-sm sm:text-base md:text-lg font-mono font-bold tracking-wider text-[#75ffd6] drop-shadow-[0_0_8px_rgba(117,255,214,0.4)] whitespace-nowrap">
@@ -99,7 +99,7 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* Zone 3: Primary functional actions */}
-      <div className="flex items-center gap-1 sm:gap-1.5">
+      <div className="flex items-center gap-1 sm:gap-1.5 flex-wrap">
         {/* Achievements Modal Button */}
         <button
           onClick={onOpenAchievements}
